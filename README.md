@@ -1,6 +1,8 @@
 # Margins
 
-![A smiling runner in a red scarf chases three stars across a notebook page under a paper plane.](docs/margins.jpg)
+[![A smiling runner in a red scarf chases three stars across a notebook page under a paper plane.](docs/margins.jpg)](https://margins-3bc.pages.dev/)
+
+**[Play Margins in your browser](https://margins-3bc.pages.dev/)**
 
 A single-player game on a sheet of warm, ruled paper. Draw a continuous path for the scarf-wearing runner. The best distance and sound preference stay in the browser when local storage is available.
 
