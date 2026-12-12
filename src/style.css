@@ -1,0 +1,463 @@
+@import '@fontsource/caveat/latin-700.css';
+@import '@fontsource/patrick-hand/latin-400.css';
+
+:root {
+  --ink: #26262b;
+  --red: #e44436;
+  --side: max(9vw, env(safe-area-inset-left));
+  --pad: max(clamp(12px, 3.8vh, 52px), env(safe-area-inset-top));
+  font-family: 'Patrick Hand', cursive;
+  color: var(--ink);
+  background: #fbf6e8;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+body {
+  margin: 0;
+}
+#game,
+#paper,
+#scene,
+#grain,
+#sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+#game {
+  position: fixed;
+  isolation: isolate;
+}
+#grain {
+  background-repeat: repeat;
+  pointer-events: none;
+  opacity: 0.085;
+  mix-blend-mode: multiply;
+}
+#scene {
+  touch-action: none;
+}
+[data-screen='ready'] #scene,
+[data-screen='run'] #scene {
+  cursor: crosshair;
+}
+[hidden] {
+  display: none !important;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+}
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+button {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+button:focus-visible {
+  outline: 3px dashed #3780b4;
+  outline-offset: 5px;
+}
+.top-left,
+.top-right,
+#supply {
+  position: absolute;
+  top: var(--pad);
+  height: clamp(44px, 4.1vw, 68px);
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.05vw, 22px);
+}
+.top-left {
+  left: var(--side);
+  pointer-events: none;
+}
+.top-right {
+  right: max(4vw, env(safe-area-inset-right));
+}
+.stat {
+  font-size: clamp(23px, 2.25vw, 44px);
+  transform: rotate(-3deg);
+  line-height: 1;
+}
+.stat b {
+  font-weight: 400;
+  margin-left: 0.1em;
+}
+.trophy {
+  width: 1.34em;
+  transform: rotate(-6deg);
+  stroke-width: 2.7;
+}
+.icon {
+  width: clamp(44px, 3.6vw, 60px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.icon svg {
+  width: 94%;
+}
+#silent,
+.muted #waves {
+  display: none;
+}
+.muted #silent {
+  display: inline;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  position: absolute;
+  left: 50%;
+  top: 80.5%;
+  transform: translate(-50%, -1.02em);
+  font-size: clamp(34px, min(5.2vw, 6.7vh), 80px);
+}
+.primary {
+  font:
+    700 clamp(34px, min(5.2vw, 6.7vh), 80px)/1 'Caveat',
+    cursive;
+  color: #fffdf6;
+  min-width: 4.25em;
+  height: 1.57em;
+  transform: rotate(-3deg);
+  padding: 0 0.63em 0.07em;
+  gap: 0.28em;
+  isolation: isolate;
+  white-space: nowrap;
+}
+.primary::before {
+  content: '';
+  position: absolute;
+  inset: -8% -5%;
+  z-index: -1;
+  background: url('./paint.svg') center/100% 100% no-repeat;
+}
+.primary svg {
+  width: 0.49em;
+  margin: 0.12em 0 0 -0.1em;
+  transform: rotate(5deg);
+}
+.link {
+  font-size: clamp(21px, min(2.25vw, 3.65vh), 38px);
+  line-height: 1;
+  min-height: 44px;
+  padding: 0 0.35em 0.1em;
+  transform: rotate(-2deg);
+  white-space: nowrap;
+}
+.link::after {
+  content: '';
+  position: absolute;
+  width: 90%;
+  height: 4px;
+  border-top: 2px solid;
+  border-radius: 50%;
+  top: calc(50% + 0.52em);
+  transform: rotate(-1deg);
+}
+.actions .link {
+  margin-top: clamp(9px, 2.1vh, 30px);
+}
+@media (hover: hover) {
+  button:hover {
+    transform: scale(1.08) rotate(4deg);
+  }
+  .primary:hover {
+    transform: scale(1.06) rotate(-1deg);
+  }
+  .link:hover {
+    transform: scale(1.05) rotate(-3deg);
+    color: var(--red);
+  }
+}
+button:active,
+.primary:active {
+  transform: rotate(-2deg) scale(0.94);
+}
+#hud {
+  pointer-events: none;
+}
+.score {
+  gap: 0.6em;
+  font-size: clamp(27px, 3.3vw, 58px);
+  line-height: 1;
+}
+.score b {
+  font-weight: 400;
+}
+.score span {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  font-size: 0.72em;
+}
+.star {
+  width: 1.13em;
+}
+#supply {
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  font-size: clamp(19px, 2vw, 30px);
+  line-height: 1;
+}
+#gauge {
+  position: relative;
+  width: clamp(100px, 15vw, 225px);
+  height: clamp(9px, 1vw, 15px);
+  border: 2px solid;
+  border-radius: 4px 3px 6px 4px;
+  background: #fffcef;
+  padding: 1px;
+}
+#gauge:after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: -2px;
+  width: 18px;
+  height: calc(100% + 4px);
+  background: linear-gradient(to right, var(--ink) 10%, #f5d7a2 10% 60%, var(--ink) 60%);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+#lead {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: repeating-linear-gradient(115deg, transparent 0 4px, #ffffff38 4px 5px), var(--ink);
+  transform-origin: left;
+}
+#lead.low {
+  background-color: var(--red);
+}
+#sheet {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: min(2vh, 20px);
+  padding: env(safe-area-inset-top) 5vw env(safe-area-inset-bottom) 8vw;
+  text-align: center;
+}
+h2 {
+  font:
+    700 clamp(52px, min(10vw, 11vh), 128px)/1 'Caveat',
+    cursive;
+  margin: 0 0 0.12em;
+  transform: rotate(-4deg);
+  outline: none;
+}
+h2:after {
+  content: '';
+  display: block;
+  width: 98%;
+  margin: auto;
+  height: 0.06em;
+  border-top: 0.05em solid var(--red);
+  border-radius: 50%;
+  transform: rotate(1deg);
+}
+#instructions {
+  max-width: 19em;
+  font-size: clamp(19px, min(3.5vw, 3.25vh), 34px);
+  line-height: 1.2;
+  text-align: left;
+  margin-bottom: 0.6em;
+}
+#instructions p {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin: 0 0 1.1em;
+}
+#instructions svg {
+  width: 2.7em;
+  flex-shrink: 0;
+}
+#instructions b {
+  color: #c53729;
+  font-weight: 400;
+}
+#keys {
+  display: block;
+  text-align: center;
+  font-size: 0.75em;
+}
+#sheet .primary {
+  font-size: clamp(32px, min(5vw, 6vh), 64px);
+  margin: 0.25em 0;
+}
+#result {
+  line-height: 1.15;
+  font-size: clamp(25px, min(5vw, 4.2vh), 50px);
+}
+#distance {
+  font:
+    700 2.3em/1 'Caveat',
+    cursive;
+}
+#summary {
+  margin: 0.2em 0;
+}
+#reason {
+  font-size: 0.78em;
+  color: #b6362c;
+}
+@media (pointer: coarse) {
+  #keys {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  :root {
+    --side: 11.5vw;
+  }
+  .top-right {
+    right: 4.5vw;
+  }
+  .actions {
+    font-size: min(12vw, 6.3vh);
+    top: 79%;
+  }
+  .actions .primary {
+    font-size: inherit;
+  }
+  .link {
+    font-size: clamp(22px, 5.6vw, 32px);
+  }
+  .score {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3px;
+  }
+  #supply {
+    left: 48%;
+    font-size: 18px;
+  }
+  #gauge {
+    width: 21vw;
+  }
+}
+@media (max-height: 520px) {
+  :root {
+    --pad: max(6px, env(safe-area-inset-top));
+  }
+  .actions {
+    top: 80%;
+    font-size: 8vh;
+  }
+  .actions .primary {
+    font-size: inherit;
+  }
+  .actions .link {
+    margin-top: 0;
+  }
+  .stat {
+    font-size: 20px;
+  }
+  .icon {
+    width: 40px;
+  }
+  #sheet {
+    gap: 1vh;
+    padding-block: 4px;
+  }
+  h2 {
+    font-size: 12vh;
+  }
+  #instructions {
+    max-width: 90%;
+    font-size: clamp(15px, 4.8vh, 20px);
+    margin: 0;
+  }
+  #instructions p {
+    margin: 0 0 0.35em;
+  }
+  #instructions svg {
+    width: 2.1em;
+  }
+  #result {
+    font-size: 6vh;
+  }
+  #sheet .primary {
+    font-size: 8vh;
+  }
+  .link {
+    font-size: 5vh;
+    min-height: 9vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
+
+#recap {
+  display: block;
+  width: min(79vw, 73vh, 810px);
+  height: min(15vh, 142px);
+  margin: 0.18em auto;
+}
+@media (max-height: 520px) {
+  #recap {
+    height: 15vh;
+    width: 51vw;
+  }
+  #sheet:has(#result:not([hidden])) {
+    gap: 0;
+  }
+  #sheet:has(#result:not([hidden])) h2 {
+    font-size: 10vh;
+  }
+  #distance {
+    font-size: 1.7em;
+  }
+  #result {
+    font-size: 5.5vh;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #recap {
+    animation: reveal 0.42s ease-out both;
+  }
+  @keyframes reveal {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}

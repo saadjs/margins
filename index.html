@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <meta name="theme-color" content="#fbf6e8" />
+    <meta
+      name="description"
+      content="Draw the path, chase stars and take flight across a living notebook. A one-player pencil-and-paper game."
+    />
+    <link rel="icon" href="./favicon.svg" />
+    <title>Margins · A notebook adventure</title>
+  </head>
+  <body>
+    <main id="game" data-screen="cover">
+      <canvas id="paper" aria-hidden="true"></canvas>
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div id="cover">
+        <h1 class="sr">Margins</h1>
+        <div class="top-left stat">
+          <svg viewBox="0 0 48 48" class="trophy" aria-hidden="true">
+            <path
+              d="M13 11 4 10Q2 25 17 24M35 10 44 9Q45 22 32 24M22 29 21 37 15 39 14 43 35 42 34 38 27 37 26 29"
+              fill="#ffcf46"
+            />
+            <path d="M12 6 36 5Q36 31 24 31T12 6Z" fill="#ffd351" />
+            <path d="M16 10Q16 17 18 20" stroke="#fff4b2" stroke-width="3" />
+            <path d="M19 37 28 37M14 6 35 5M31 15Q30 23 26 26" stroke-width="1.6" />
+          </svg>
+          <span>Best <b id="best">0 m</b></span>
+        </div>
+        <div class="actions">
+          <button class="primary" id="play">
+            <svg viewBox="0 0 32 36" aria-hidden="true">
+              <path
+                d="M5 4Q4 1 8 3L29 16Q32 18 28 20L7 33Q4 34 5 30Z"
+                fill="currentColor"
+                stroke-width="2"
+              /></svg
+            >Play
+          </button>
+          <button class="link" id="help">How to play</button>
+        </div>
+      </div>
+      <div id="hud" hidden>
+        <div class="top-left score">
+          <b id="meters">0 m</b
+          ><span
+            ><svg class="star" viewBox="0 0 36 36">
+              <path
+                d="M18 2 23 12 34 14 26 22 28 33 18 28 7 33 9 22 2 14 13 12Z"
+                fill="#ffcf44"
+              /></svg
+            ><b id="count">0</b></span
+          >
+        </div>
+        <div id="supply">
+          <div id="subject"></div>
+          <div id="gauge"><div id="lead"></div></div>
+        </div>
+        <span class="sr"
+          >Draw across gaps to keep running. Hold to climb in flight. Use arrow keys and Space to
+          draw with a keyboard. Press Escape to pause.</span
+        >
+      </div>
+      <div class="top-right">
+        <button class="icon" id="sound" aria-label="Mute sound">
+          <svg viewBox="0 0 50 50" aria-hidden="true">
+            <path d="M28 3C-5 0 -5 48 24 47 55 47 54 2 25 3M31 4Q21 1 14 7" stroke-width="2.5" />
+            <path d="M11 21 17 21 25 14 25 36 17 30 11 30Z" fill="currentColor" />
+            <path id="waves" d="M30 20Q35 25 30 30M35 16Q43 25 35 34" />
+            <path id="silent" d="m31 21 8 9m0-10-9 11" />
+          </svg>
+        </button>
+        <button class="icon" id="pause" aria-label="Pause" hidden>
+          <svg viewBox="0 0 50 50" aria-hidden="true">
+            <path d="M28 3C-5 0 -5 48 24 47 55 47 54 2 25 3M31 4Q21 1 14 7" stroke-width="2.5" />
+            <path d="M20 17 19 33M31 17 30 33" stroke-width="6" />
+          </svg>
+        </button>
+      </div>
+      <section id="sheet" hidden aria-labelledby="heading" role="dialog" aria-modal="true">
+        <h2 id="heading" tabindex="-1"></h2>
+        <div id="instructions" hidden>
+          <p>
+            <svg viewBox="0 0 70 52">
+              <path d="M3 44 Q31 31 64 44" stroke-dasharray="4 7" />
+              <path d="M24 33 49 5Q54 1 60 12L34 40 20 45Z" fill="#ffce45" />
+              <path d="M43 12 53 20M25 33 34 40 20 45Z" fill="#f9e7c7" />
+              <path d="M20 45 26 42 22 40Z" fill="currentColor" /></svg
+            ><span
+              ><b>Draw bridges.</b> Drag from one edge to the next. Your pencil refills as you
+              run.</span
+            >
+          </p>
+          <p>
+            <svg viewBox="0 0 70 52">
+              <path d="M20 4 25 15 36 16 28 25 30 36 20 30 9 36 12 24 3 16 15 15Z" fill="#ffcf44" />
+              <path
+                d="M39 27 35 17 47 21 53 14 56 22 66 19 63 30 68 40 59 39 53 47 45 42 35 44 38 34 34 30Z"
+                fill="currentColor"
+              />
+              <path d="M46 30v3M54 30v3" stroke="#fff" /></svg
+            ><span
+              ><b>Follow the stars.</b> Curve over or under the ink monsters. Each star adds pencil
+              lead.</span
+            >
+          </p>
+          <p>
+            <svg viewBox="0 0 70 52">
+              <path d="M4 24 65 5 43 45 30 32 18 42 18 29Z" fill="#fffdf5" />
+              <path d="M18 42 18 29 65 5 26 30 30 32Z" fill="#989ba3" /></svg
+            ><span
+              ><b>Catch a paper plane.</b> Hold to climb, let go to dive. Land and draw again.</span
+            >
+          </p>
+          <small id="keys">Keyboard · Space to draw or climb, ↑ ↓ to steer, Esc to pause</small>
+        </div>
+        <div id="result" hidden>
+          <strong id="distance"></strong>
+          <p id="summary"></p>
+          <canvas id="recap" aria-label="A sketch of your route"></canvas><span id="reason"></span>
+        </div>
+        <button id="proceed" class="primary"></button>
+        <button id="restart" class="link">Restart</button>
+        <button id="home" class="link">Main menu</button>
+      </section>
+      <div id="grain"></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
