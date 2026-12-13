@@ -13,6 +13,8 @@ const sizes = [
   [844, 390],
   [768, 1024],
   [320, 568],
+  [320, 512],
+  [568, 264],
 ]
 for (const name of process.argv.slice(2).length ? process.argv.slice(2) : ['chromium']) {
   const browser = await engines[name].launch(name === 'chromium' ? { args: ['--disable-gpu'] } : {})
@@ -38,7 +40,30 @@ for (const name of process.argv.slice(2).length ? process.argv.slice(2) : ['chro
       await page.goto(base)
       await page.evaluate(() => document.fonts.ready)
       const shot = async (label) => {
-        const path = join(tmpdir(), `margins-${name}-${width}-${label}.png`)
+        if (touch) {
+          const buttons = await page.locator('button:visible').evaluateAll((elements) =>
+            elements.map((button) => ({
+              id: button.id,
+              ...button.getBoundingClientRect().toJSON(),
+            })),
+          )
+          for (const [index, button] of buttons.entries()) {
+            const { left, top, right, bottom, id } = button
+            const target = `${width}×${height} ${label} #${id}`
+            assert.ok(button.width >= 44 && button.height >= 44, target)
+            assert.ok(left >= 0 && top >= 0 && right <= width && bottom <= height, target)
+            for (const other of buttons.slice(0, index)) {
+              assert.ok(
+                right <= other.left ||
+                  left >= other.right ||
+                  bottom <= other.top ||
+                  top >= other.bottom,
+                `${target} overlaps #${other.id}`,
+              )
+            }
+          }
+        }
+        const path = join(tmpdir(), `margins-${name}-${width}x${height}-${label}.png`)
         await page.screenshot({ path })
       }
       const press = (id) => (touch ? page.locator('#' + id).tap() : page.locator('#' + id).click())
@@ -76,7 +101,7 @@ for (const name of process.argv.slice(2).length ? process.argv.slice(2) : ['chro
         await page.mouse.up()
       }
       await screen('run')
-      if (width === 1366 || width === 390 || width === 844 || width === 320) {
+      if (width === 1366 || width === 390 || width === 844 || width === 320 || width === 568) {
         await page.waitForTimeout(1290)
         await shot('bridge')
         await page.locator('[data-screen="end"]').waitFor({ timeout: 11000 })
